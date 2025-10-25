@@ -1,11 +1,19 @@
+package controller;
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.SQLException;
+import java.util.Scanner;
+
+import dao.ConnectionFactory;
 
 public class DeletarProdutos {
-    public static void main(String[] args) {
+    
+    @SuppressWarnings("resource")
+    public static void deletarProdutos() {
 
-        int idProduto = 7; // ID do produto que você quer deletar
+        Scanner scanner = new Scanner(System.in);
+        System.out.print("Digite o ID do produto a deletar: ");
+        int idProduto = scanner.nextInt();
 
         try (Connection conn = ConnectionFactory.getConnection()) {
             System.out.println("Conectado ao banco de dados!");
